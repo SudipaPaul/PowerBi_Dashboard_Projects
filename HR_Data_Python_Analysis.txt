@@ -1,0 +1,301 @@
+# ===============================================================
+# HR EMPLOYEE ATTRITION DATA ANALYSIS USING PYTHON
+# ===============================================================
+
+# Import Libraries
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+import warnings
+warnings.filterwarnings("ignore")
+
+# Display all columns
+pd.set_option('display.max_columns', None)
+
+# ===============================================================
+# 1. DATA LOADING
+# ===============================================================
+
+# Load Dataset
+df = pd.read_csv("HR_Attrition.csv")
+
+# Display Dataset
+print(df.head())
+
+# Dataset Shape
+print("Shape:", df.shape)
+
+# Column Names
+print(df.columns)
+
+# Dataset Information
+print(df.info())
+
+# Data Types
+print(df.dtypes)
+
+# ===============================================================
+# 2. EXPLORATORY DATA ANALYSIS (EDA)
+# ===============================================================
+
+# Summary Statistics
+print(df.describe())
+
+# Summary Statistics for Categorical Columns
+print(df.describe(include='object'))
+
+# Missing Values
+print(df.isnull().sum())
+
+# Duplicate Records
+print("Duplicate Rows:", df.duplicated().sum())
+
+# Unique Values
+print(df.nunique())
+
+# Attrition Count
+print(df['Attrition'].value_counts())
+
+# Gender Count
+print(df['Gender'].value_counts())
+
+# Department Count
+print(df['Department'].value_counts())
+
+# Job Role Count
+print(df['Job_Role'].value_counts())
+
+# Marital Status
+print(df['Marital_Status'].value_counts())
+
+# Education Field
+print(df['Education_Field'].value_counts())
+
+# ===============================================================
+# DATA VISUALIZATION
+# ===============================================================
+
+# Attrition Count
+plt.figure(figsize=(6,4))
+sns.countplot(x='Attrition', data=df)
+plt.title("Employee Attrition")
+plt.show()
+
+# Gender Distribution
+plt.figure(figsize=(6,4))
+sns.countplot(x='Gender', data=df)
+plt.title("Gender Distribution")
+plt.show()
+
+# Department Distribution
+plt.figure(figsize=(8,5))
+sns.countplot(y='Department', data=df)
+plt.title("Department Distribution")
+plt.show()
+
+# Job Role Distribution
+plt.figure(figsize=(10,6))
+sns.countplot(y='Job_Role', data=df)
+plt.title("Job Role Distribution")
+plt.show()
+
+# Age Distribution
+plt.figure(figsize=(8,5))
+sns.histplot(df['Age'], bins=20, kde=True)
+plt.title("Age Distribution")
+plt.show()
+
+# Monthly Income Distribution
+plt.figure(figsize=(8,5))
+sns.histplot(df['Monthly_Income'], bins=30, kde=True)
+plt.title("Monthly Income Distribution")
+plt.show()
+
+# Attrition by Gender
+plt.figure(figsize=(6,4))
+sns.countplot(x='Gender', hue='Attrition', data=df)
+plt.title("Attrition by Gender")
+plt.show()
+
+# Attrition by Department
+plt.figure(figsize=(8,5))
+sns.countplot(x='Department', hue='Attrition', data=df)
+plt.xticks(rotation=30)
+plt.title("Attrition by Department")
+plt.show()
+
+# Attrition by Job Role
+plt.figure(figsize=(12,6))
+sns.countplot(y='Job_Role', hue='Attrition', data=df)
+plt.title("Attrition by Job Role")
+plt.show()
+
+# Attrition by Overtime
+plt.figure(figsize=(6,4))
+sns.countplot(x='Over_Time', hue='Attrition', data=df)
+plt.title("Attrition by Overtime")
+plt.show()
+
+# Attrition by Marital Status
+plt.figure(figsize=(6,4))
+sns.countplot(x='Marital_Status', hue='Attrition', data=df)
+plt.title("Attrition by Marital Status")
+plt.show()
+
+# Attrition by Education Field
+plt.figure(figsize=(10,5))
+sns.countplot(y='Education_Field', hue='Attrition', data=df)
+plt.title("Attrition by Education Field")
+plt.show()
+
+# Job Satisfaction
+plt.figure(figsize=(6,4))
+sns.countplot(x='Job_Satisfaction', hue='Attrition', data=df)
+plt.title("Job Satisfaction vs Attrition")
+plt.show()
+
+# Environment Satisfaction
+plt.figure(figsize=(6,4))
+sns.countplot(x='Environment_Satisfaction', hue='Attrition', data=df)
+plt.title("Environment Satisfaction")
+plt.show()
+
+# Work Life Balance
+plt.figure(figsize=(6,4))
+sns.countplot(x='Work_Life_Balance', hue='Attrition', data=df)
+plt.title("Work Life Balance")
+plt.show()
+
+# ===============================================================
+# CORRELATION
+# ===============================================================
+
+plt.figure(figsize=(18,12))
+corr = df.corr(numeric_only=True)
+sns.heatmap(corr, cmap='coolwarm')
+plt.title("Correlation Heatmap")
+plt.show()
+
+# ===============================================================
+# BOXPLOTS
+# ===============================================================
+
+plt.figure(figsize=(6,4))
+sns.boxplot(y=df['Age'])
+plt.title("Age Boxplot")
+plt.show()
+
+plt.figure(figsize=(6,4))
+sns.boxplot(y=df['Monthly_Income'])
+plt.title("Monthly Income Boxplot")
+plt.show()
+
+plt.figure(figsize=(6,4))
+sns.boxplot(y=df['Years_At_Company'])
+plt.title("Years At Company Boxplot")
+plt.show()
+
+# Attrition vs Monthly Income
+plt.figure(figsize=(6,4))
+sns.boxplot(x='Attrition', y='Monthly_Income', data=df)
+plt.show()
+
+# Attrition vs Age
+plt.figure(figsize=(6,4))
+sns.boxplot(x='Attrition', y='Age', data=df)
+plt.show()
+
+# Attrition vs Distance From Home
+plt.figure(figsize=(6,4))
+sns.boxplot(x='Attrition', y='Distance_From_Home', data=df)
+plt.show()
+
+# Attrition vs Years At Company
+plt.figure(figsize=(6,4))
+sns.boxplot(x='Attrition', y='Years_At_Company', data=df)
+plt.show()
+
+# Pair Plot
+sns.pairplot(
+    df[['Age',
+        'Monthly_Income',
+        'Years_At_Company',
+        'Total_Working_Years',
+        'Attrition']],
+    hue='Attrition'
+)
+plt.show()
+
+# ===============================================================
+# 3. DATA CLEANING
+# ===============================================================
+
+# Remove Duplicates
+df.drop_duplicates(inplace=True)
+
+# Fill Missing Numerical Values
+df.fillna(df.median(numeric_only=True), inplace=True)
+
+# Fill Missing Categorical Values
+for col in df.select_dtypes(include='object').columns:
+    df[col].fillna(df[col].mode()[0], inplace=True)
+
+# Remove Constant Columns
+drop_cols = ['Employee_Count', 'Over18', 'Standard_Hours']
+df.drop(columns=drop_cols, inplace=True, errors='ignore')
+
+# Check Missing Values Again
+print(df.isnull().sum())
+
+# ===============================================================
+# OUTLIER DETECTION
+# ===============================================================
+
+Q1 = df['Monthly_Income'].quantile(0.25)
+Q3 = df['Monthly_Income'].quantile(0.75)
+IQR = Q3 - Q1
+
+Lower = Q1 - 1.5 * IQR
+Upper = Q3 + 1.5 * IQR
+
+outliers = df[(df['Monthly_Income'] < Lower) |
+              (df['Monthly_Income'] > Upper)]
+
+print("Outliers:", outliers.shape)
+
+# ===============================================================
+# HR ANALYSIS
+# ===============================================================
+
+# Attrition Rate
+attrition_rate = (df['Attrition'].value_counts(normalize=True) * 100)
+print(attrition_rate)
+
+# Average Age
+print("Average Age:", df['Age'].mean())
+
+# Average Monthly Income
+print("Average Salary:", df['Monthly_Income'].mean())
+
+# Average Total Working Years
+print("Average Experience:", df['Total_Working_Years'].mean())
+
+# Average Years at Company
+print("Average Years at Company:", df['Years_At_Company'].mean())
+
+# Crosstab Analysis
+print(pd.crosstab(df['Department'], df['Attrition']))
+print(pd.crosstab(df['Gender'], df['Attrition']))
+print(pd.crosstab(df['Job_Role'], df['Attrition']))
+print(pd.crosstab(df['Over_Time'], df['Attrition']))
+print(pd.crosstab(df['Education_Field'], df['Attrition']))
+print(pd.crosstab(df['Marital_Status'], df['Attrition']))
+print(pd.crosstab(df['Job_Satisfaction'], df['Attrition']))
+print(pd.crosstab(df['Environment_Satisfaction'], df['Attrition']))
+print(pd.crosstab(df['Work_Life_Balance'], df['Attrition']))
+
+# Save Cleaned Dataset
+df.to_csv("HR_Attrition_Cleaned.csv", index=False)
+
+print("HR Employee Attrition Data Analysis Completed Successfully.")
